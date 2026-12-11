@@ -45,8 +45,8 @@ GitHub Actions builds on every push to `main` and on manual dispatch. The workfl
 
 - [x] Device baseline captured
 - [x] New public repository created
-- [ ] 6.1 `Image.gz` builds
-- [ ] 6.1 boots to console
+- [x] 6.1 `Image.gz` builds (run 48742570092, 2026-12-11)
+- [ ] 6.1 boots to console (next: PL011 `ttyAMA0` + earlycon)
 - [ ] Android init
 - [ ] display / touch
 - [ ] WiFi / modem / audio
