@@ -28,7 +28,7 @@ OFFSETS=(
   --header_version 0
 )
 
-CMDLINE_COMMON='loglevel=4 coherent_pool=512K page_tracker=on slub_min_objects=12 unmovable_isolate1=2:192M,3:224M,4:256M printktimer=0xfff0a000,0x534,0x538 buildvariant=user console=ttyAMA0,115200 earlycon=pl011,0xfdf02000 ignore_loglevel'
+CMDLINE_COMMON='loglevel=4 coherent_pool=512K page_tracker=on slub_min_objects=12 unmovable_isolate1=2:192M,3:224M,4:256M printktimer=0xfff0a000,0x534,0x538 buildvariant=user console=ttyAMA0,115200 earlycon=pl011,0xfdf02000 ignore_loglevel keep_bootcon'
 
 build_one() {
   local mode="$1" out="$2"

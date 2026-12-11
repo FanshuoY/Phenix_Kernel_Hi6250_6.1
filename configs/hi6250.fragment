@@ -1,7 +1,8 @@
 CONFIG_LOCALVERSION="-Phenix6.1"
-CONFIG_CMDLINE="console=ttyAMA0,115200 earlycon=pl011,0xfdf02000 ignore_loglevel"
+CONFIG_CMDLINE="console=ttyAMA0,115200 earlycon=pl011,0xfdf02000 ignore_loglevel keep_bootcon"
 CONFIG_CMDLINE_EXTEND=y
 CONFIG_ARCH_HISI=y
+# CONFIG_EFI is not set
 CONFIG_ARM64_VA_BITS_39=y
 CONFIG_ARM64_PA_BITS_40=y
 CONFIG_MMC=y
