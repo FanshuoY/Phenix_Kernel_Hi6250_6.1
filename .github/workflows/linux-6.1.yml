@@ -41,11 +41,17 @@ jobs:
           cd ack
           make ARCH=arm64 LLVM=1 O=out -j"$(nproc)" Image.gz
 
+      - name: Package kernel partition images
+        run: |
+          chmod +x scripts/package-kernel.sh
+          ./scripts/package-kernel.sh ack/out/arch/arm64/boot/Image.gz out_images
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: phenix-hi6250-6.1-image
+          name: phenix-hi6250-6.1-kernel-images
           path: |
             ack/out/arch/arm64/boot/Image.gz
             ack/out/.config
             ack/out/System.map
+            out_images/*.img

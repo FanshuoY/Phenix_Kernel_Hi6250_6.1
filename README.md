@@ -7,7 +7,7 @@ This repository is intentionally separate from the stable 4.9 tree:
 - stable 4.9: `FanshuoY/android_kernel_huawei_hi6250`
 - this repo: 6.1 experiment only
 - no DTBO / vendor_boot work in the first stage
-- build output is an `Image.gz` artifact; packaging and flashing are separate steps
+- build output includes `Image.gz`, `.config`, `System.map`, and kernel-partition `.img` files
 
 ## Device baseline
 
@@ -46,7 +46,7 @@ GitHub Actions builds on every push to `main` and on manual dispatch. The workfl
 - [x] Device baseline captured
 - [x] New public repository created
 - [x] 6.1 `Image.gz` builds (run 48742570092, 2026-12-11)
-- [ ] 6.1 boots to console (next: PL011 `ttyAMA0` + earlycon)
+- [ ] 6.1 boots to console (packaged to kernel partition; PL011 `ttyAMA0` + earlycon)
 - [ ] Android init
 - [ ] display / touch
 - [ ] WiFi / modem / audio
