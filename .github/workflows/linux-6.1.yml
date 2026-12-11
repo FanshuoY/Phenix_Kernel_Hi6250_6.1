@@ -1,0 +1,51 @@
+name: Build Linux 6.1 Hi6250
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      ACK_REPO: https://github.com/aosp-mirror/kernel_common.git
+      ACK_SHA: 0c5c6d4624c87190f33e691a3b52c05b611c0a54
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex libssl-dev libelf-dev make git curl xz-utils python3 clang lld llvm gcc-aarch64-linux-gnu
+
+      - name: Fetch ACK 6.1
+        run: |
+          git clone --filter=blob:none --no-checkout "$ACK_REPO" ack
+          git -C ack fetch --depth 1 origin "$ACK_SHA"
+          git -C ack checkout FETCH_HEAD
+
+      - name: Configure
+        run: |
+          cd ack
+          make ARCH=arm64 LLVM=1 O=out gki_defconfig
+          scripts/kconfig/merge_config.sh -m -O out out/.config ../configs/hi6250.fragment
+          make ARCH=arm64 LLVM=1 O=out olddefconfig
+          echo '--- selected config ---'
+          grep -E 'CONFIG_ARCH_HISI|CONFIG_ARM64_VA_BITS|CONFIG_CMDLINE|CONFIG_MMC_DW|CONFIG_SERIAL_8250_DW|CONFIG_PSTORE_RAM|CONFIG_ASHMEM|CONFIG_ANDROID_BINDER|CONFIG_MODULE_SIG|CONFIG_KASAN|CONFIG_CFI_CLANG' out/.config || true
+
+      - name: Build Image.gz
+        run: |
+          cd ack
+          make ARCH=arm64 LLVM=1 O=out -j"$(nproc)" Image.gz
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: phenix-hi6250-6.1-image
+          path: |
+            ack/out/arch/arm64/boot/Image.gz
+            ack/out/.config
+            ack/out/System.map
